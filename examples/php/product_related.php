@@ -5,7 +5,7 @@
 $params = http_build_query([
     'query' => 'https://www.auto-doc.fr/ridex/7999541',
     'maker_id' => '93',
-    'vehicle_type' => 'YOUR_VALUE',
+    'vehicle_type' => 'pkw',
     'maker_name' => 'RENAULT',
     'product_id' => '7999541',
 ]);

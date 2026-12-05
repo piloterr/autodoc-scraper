@@ -336,7 +336,7 @@ response = requests.get(
     params={
         "query": "https://www.auto-doc.fr/ridex/7999541",
         "maker_id": "93",
-        "vehicle_type": "YOUR_VALUE",
+        "vehicle_type": "pkw",
         "maker_name": "RENAULT",
         "product_id": "7999541",
     },
@@ -370,7 +370,7 @@ type AutodocProductRelated = {
 const params = new URLSearchParams({
   "query": "https://www.auto-doc.fr/ridex/7999541",
   "maker_id": "93",
-  "vehicle_type": "YOUR_VALUE",
+  "vehicle_type": "pkw",
   "maker_name": "RENAULT",
   "product_id": "7999541",
 });
@@ -393,7 +393,7 @@ POST https://api.piloterr.com/v2/autodoc/product/related
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.auto-doc.fr/ridex/7999541", "maker_id": "93", "vehicle_type": "YOUR_VALUE", "maker_name": "RENAULT", "product_id": "7999541"}
+{"query": "https://www.auto-doc.fr/ridex/7999541", "maker_id": "93", "vehicle_type": "pkw", "maker_name": "RENAULT", "product_id": "7999541"}
 ```
 </details>
 

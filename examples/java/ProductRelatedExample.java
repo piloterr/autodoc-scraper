@@ -16,7 +16,7 @@ public class ProductRelatedExample {
     public static void main(String[] args) throws Exception {
         String query = "query=" + enc("https://www.auto-doc.fr/ridex/7999541") + "&"
             + "maker_id=" + enc("93") + "&"
-            + "vehicle_type=" + enc("YOUR_VALUE") + "&"
+            + "vehicle_type=" + enc("pkw") + "&"
             + "maker_name=" + enc("RENAULT") + "&"
             + "product_id=" + enc("7999541");
 

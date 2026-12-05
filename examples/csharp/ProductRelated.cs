@@ -12,7 +12,7 @@ http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 var query =
     "query=" + Uri.EscapeDataString("https://www.auto-doc.fr/ridex/7999541") + "&" +
     "maker_id=" + Uri.EscapeDataString("93") + "&" +
-    "vehicle_type=" + Uri.EscapeDataString("YOUR_VALUE") + "&" +
+    "vehicle_type=" + Uri.EscapeDataString("pkw") + "&" +
     "maker_name=" + Uri.EscapeDataString("RENAULT") + "&" +
     "product_id=" + Uri.EscapeDataString("7999541");
 

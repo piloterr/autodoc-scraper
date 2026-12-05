@@ -17,7 +17,7 @@ func main() {
 	params := url.Values{}
 	params.Set("query", "https://www.auto-doc.fr/ridex/7999541")
 	params.Set("maker_id", "93")
-	params.Set("vehicle_type", "pkw")
+	params.Set("vehicle_type", "YOUR_VALUE")
 	params.Set("maker_name", "RENAULT")
 	params.Set("product_id", "7999541")
 

@@ -16,9 +16,9 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Autodoc Product API](#autodoc-product-api) | `/v2/autodoc/product` | 2 | Scrape Autodoc product pages |
-| [Autodoc Product Related API](#autodoc-product-related-api) | `/v2/autodoc/product/related` | 2 | Vehicle fitment lines per maker for an Autodoc product. All parameters from Product `fetch.params` are required. |
-| [Autodoc Search API](#autodoc-search-api) | `/v2/autodoc/search` | 2 | Search Autodoc by URL |
+| [Autodoc Product API](#autodoc-product-api) | `/v2/autodoc/product` | 200 | Scrape Autodoc product pages |
+| [Autodoc Product Related API](#autodoc-product-related-api) | `/v2/autodoc/product/related` | 200 | Vehicle fitment lines per maker for an Autodoc product. All parameters from Product `fetch.params` are required. |
+| [Autodoc Search API](#autodoc-search-api) | `/v2/autodoc/search` | 200 | Search Autodoc by URL |
 
 ## Table of contents
 
@@ -52,7 +52,7 @@ pip install requests        # Python
 
 Scrape Autodoc product pages: price, specs, EAN, images, compatibility, and TecDoc-related vehicle data via the Related endpoint.
 
-`GET | POST https://api.piloterr.com/v2/autodoc/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/autodoc/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -311,7 +311,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Vehicle fitment lines per maker for an Autodoc product. All parameters from Product `fetch.params` are required.
 
-`GET | POST https://api.piloterr.com/v2/autodoc/product/related` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/autodoc/product/related` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -453,7 +453,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Autodoc by URL: keyword pages use `/search?keyword=…` (e.g. `frein` on auto-doc.fr). Extract product cards, prices, and pagination.
 
-`GET | POST https://api.piloterr.com/v2/autodoc/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/autodoc/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -660,7 +660,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/autodoc/product` **2**, `/v2/autodoc/product/related` **2**, `/v2/autodoc/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/autodoc/product` **200**, `/v2/autodoc/product/related` **200**, `/v2/autodoc/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Autodoc API return?
 

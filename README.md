@@ -9,7 +9,7 @@
 The **Piloterr Autodoc Scraper API** lets you extract public data from Autodoc as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
 - **Autodoc Product API** — Scrape Autodoc product pages: price, specs, EAN, images, compatibility, and TecDoc-related vehicle data via the Related endpoint.
-- **Autodoc Product Related API** — Vehicle fitment lines per maker for an Autodoc product.
+- **Autodoc Product Related API** — Autodoc related vehicles API: list the compatible vehicle model lines for one maker on an Autodoc product.
 - **Autodoc Search API** — Search Autodoc by URL: keyword pages use `/search?keyword=…` (e.g.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
@@ -17,7 +17,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
 | [Autodoc Product API](#autodoc-product-api) | `/v2/autodoc/product` | 200 | Scrape Autodoc product pages |
-| [Autodoc Product Related API](#autodoc-product-related-api) | `/v2/autodoc/product/related` | 200 | Vehicle fitment lines per maker for an Autodoc product. All parameters from Product `fetch.params` are required. |
+| [Autodoc Product Related API](#autodoc-product-related-api) | `/v2/autodoc/product/related` | 200 | Autodoc related vehicles API |
 | [Autodoc Search API](#autodoc-search-api) | `/v2/autodoc/search` | 200 | Search Autodoc by URL |
 
 ## Table of contents
@@ -309,7 +309,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Autodoc Product Related API
 
-Vehicle fitment lines per maker for an Autodoc product. All parameters from Product `fetch.params` are required.
+Autodoc related vehicles API: list the compatible vehicle model lines for one maker on an Autodoc product. Use it after the Autodoc Product endpoint.
 
 `GET | POST https://api.piloterr.com/v2/autodoc/product/related` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 

@@ -1,24 +1,24 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Autodoc Scraper API by Piloterr – scrape Autodoc data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autodoc-scraper"><img src="images/banner.png" alt="Autodoc Scraper API by Piloterr – scrape Autodoc data as JSON" width="100%"></a>
 </p>
 
 # Autodoc Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autodoc-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Autodoc Scraper API** lets you extract public data from Autodoc as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Autodoc Product API** — Scrape Autodoc product pages: price, specs, EAN, images, compatibility, and TecDoc-related vehicle data via the Related endpoint.
-- **Autodoc Product Related API** — Autodoc related vehicles API: list the compatible vehicle model lines for one maker on an Autodoc product.
-- **Autodoc Search API** — Search Autodoc by URL: keyword pages use `/search?keyword=…` (e.g.
+- **Autodoc Product API** — Get an Autodoc car part from its product page URL: price, EAN, specifications, OEM numbers, images and compatible vehicle makers, for catalog data.
+- **Autodoc Product Related API** — Vehicle model lines that fit one maker of an Autodoc spare part, with model id and build dates, from the product URL and its compatibility row.
+- **Autodoc Search API** — Search Autodoc car parts by keyword or search URL and get product cards with prices, discounts, references and pagination, for price monitoring.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Autodoc Product API](#autodoc-product-api) | `/v2/autodoc/product` | 200 | Scrape Autodoc product pages |
-| [Autodoc Product Related API](#autodoc-product-related-api) | `/v2/autodoc/product/related` | 200 | Autodoc related vehicles API |
-| [Autodoc Search API](#autodoc-search-api) | `/v2/autodoc/search` | 200 | Search Autodoc by URL |
+| [Autodoc Product API](#autodoc-product-api) | `/v2/autodoc/product` | 200 | Get an Autodoc car part from its product page URL |
+| [Autodoc Product Related API](#autodoc-product-related-api) | `/v2/autodoc/product/related` | 200 | Vehicle model lines that fit one maker of an Autodoc spare part, with model id and build dates, from the product URL and its compatibility row. |
+| [Autodoc Search API](#autodoc-search-api) | `/v2/autodoc/search` | 200 | Search Autodoc car parts by keyword or search URL and get product cards with prices, discounts, references and pagination, for price monitoring. |
 
 ## Table of contents
 
@@ -36,7 +36,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autodoc-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -50,7 +50,7 @@ pip install requests        # Python
 
 ## Autodoc Product API
 
-Scrape Autodoc product pages: price, specs, EAN, images, compatibility, and TecDoc-related vehicle data via the Related endpoint.
+Get an Autodoc car part from its product page URL: price, EAN, specifications, OEM numbers, images and compatible vehicle makers, for catalog data.
 
 `GET | POST https://api.piloterr.com/v2/autodoc/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -58,7 +58,7 @@ Scrape Autodoc product pages: price, specs, EAN, images, compatibility, and TecD
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | HTTPS URL of an Autodoc product page. |
+| `query` | string | ✅ | URL of a product page on a supported Autodoc shop, such as auto-doc.fr or autodoc.de. A path without a host is read on autodoc.de. |
 
 ### Python example
 
@@ -109,13 +109,7 @@ type AutodocProduct = {
   }[];
   product_url?: string;
   seo_summary?: {
-    moteurs?: string;
-    modeles_de_voitures?: string;
-    annees_de_fabrication?: string;
-    "numero(s)_de_piece_oe"?: string;
-    "puissance_(kilowatts)"?: string;
-    numero_d_article_du_fabricant?: string;
-    "puissance_du_moteur_(chevaux)"?: string;
+    renault?: string;
   };
   availability?: string;
   generic_name?: string;
@@ -188,13 +182,13 @@ Example response from the API reference, abridged — real values depend on the 
 ```json
 {
   "ean": "4059191318797",
-  "name": "RIDEX 82B0696 Disque de freinEssieu avant, 238x8mm, 4/6x100, Plein, Fonte",
-  "price": 13.99,
+  "name": "RIDEX 82B0696 Disque de frein",
+  "price": 17.49,
   "images": [
     "https://media.autodoc.de/360_photos/7999541/preview.jpg",
-    "https://cdn.autodoc.de/thumb?id=7999541&m=1&n=0&lng=fr&rev=94078030"
+    "https://cdn.autodoc.de/thumb?id=7999541&m=1&n=0&lng=fr&rev=94078141"
   ],
-  "rating": 8,
+  "rating": 9.56,
   "seller": "example",
   "brand_no": 100015,
   "currency": "EUR",
@@ -220,26 +214,20 @@ Example response from the API reference, abridged — real values depend on the 
   "oem_numbers": [
     {
       "url": "https://www.auto-doc.fr/pieces-detachees/oem/7701204285",
-      "label": "OE 77 01 204 285. RENAULT"
+      "label": "OE 77 01 204 285 — RENAULT"
     },
     {
       "url": "https://www.auto-doc.fr/pieces-detachees/oem/7700716947",
-      "label": "OE 77 00 716 947. RENAULT"
+      "label": "OE 77 00 716 947 — RENAULT"
     }
   ],
   "product_url": "https://www.auto-doc.fr/ridex/7999541",
   "seo_summary": {
-    "moteurs": "1.2; 1.2 16V; 1.1; 1.9 D; 1.4; 1.0; 1.6 D",
-    "modeles_de_voitures": "Renault Twingo 1; Clio 1; Renault Supercinq; R5 3/5 portes; Renault Rapid Van; Renault Twingo 1 Van; Renault Clio Van s57; Super 5 Van (s40)",
-    "annees_de_fabrication": "1980-2007",
-    "numero(s)_de_piece_oe": "77 01 204 285, 77 00 716 947, 77 01 716 947",
-    "puissance_(kilowatts)": "27-52 kW",
-    "numero_d_article_du_fabricant": "82B0696",
-    "puissance_du_moteur_(chevaux)": "37-71 CV"
+    "renault": "Twingo I Van"
   },
   "availability": "En stock",
   "generic_name": "Disque de frein",
-  "goods_ending": 392,
+  "goods_ending": 432,
   "compatibility": {
     "cars": [
       {
@@ -252,7 +240,7 @@ Example response from the API reference, abridged — real values depend on the 
     "trucks": []
   },
   "has_360_photo": true,
-  "reviews_count": 28,
+  "reviews_count": 36,
   "specifications": {
     "etat": "Neuf",
     "hauteur": "41",
@@ -281,35 +269,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `ean` | string |  |
-| `name` | string |  |
-| `price` | number |  |
-| `images` | string[] |  |
-| `rating` | integer |  |
-| `seller` | string |  |
-| `brand_no` | integer |  |
-| `currency` | string |  |
-| `features` | string[] |  |
-| `subtitle` | string |  |
-| `reference` | string |  |
-| `seller_id` | integer |  |
-| `generic_id` | integer |  |
-| `product_id` | integer |  |
-| `breadcrumbs[]` | object[] |  |
+| `ean` | string | EAN barcode of the part. |
+| `name` | string | Brand, reference and part type. |
+| `price` | number | Current selling price. |
+| `images` | string[] | Image URLs of the part. |
+| `rating` | number | Customer rating, out of 10. |
+| `seller` | string | Name of the seller. |
+| `brand_no` | integer | Autodoc id of the brand. |
+| `currency` | string | Currency code of the prices. |
+| `features` | string[] | Selling points listed on the page. |
+| `subtitle` | string | Main technical details in one line. |
+| `reference` | string | Manufacturer reference of the part. |
+| `seller_id` | integer | Autodoc id of the seller. |
+| `generic_id` | integer | Autodoc id of the part type. |
+| `product_id` | integer | Autodoc article id of the part. |
+| `breadcrumbs[]` | object[] | Category path, each with a name and a URL. |
 | `breadcrumbs[].url` | string |  |
 | `breadcrumbs[].name` | string |  |
-| `oem_numbers[]` | object[] |  |
+| `oem_numbers[]` | object[] | Original manufacturer references, each with a label and a URL. |
 | `oem_numbers[].url` | string |  |
 | `oem_numbers[].label` | string |  |
-| `product_url` | string |  |
-| `seo_summary` | object |  |
-| `seo_summary.moteurs` | string |  |
-| `seo_summary.modeles_de_voitures` | string |  |
-| `seo_summary.annees_de_fabrication` | string |  |
+| `product_url` | string | URL of the product page. |
+| `seo_summary` | object | Text summary of the fitment published on the page, as key and value pairs. |
+| `seo_summary.renault` | string |  |
+| `availability` | string | Stock label shown by the shop. |
+| `generic_name` | string | Name of the part type, such as brake disc. |
 
 ## Autodoc Product Related API
 
-Autodoc related vehicles API: list the compatible vehicle model lines for one maker on an Autodoc product. Use it after the Autodoc Product endpoint.
+Vehicle model lines that fit one maker of an Autodoc spare part, with model id and build dates, from the product URL and its compatibility row.
 
 `GET | POST https://api.piloterr.com/v2/autodoc/product/related` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -317,11 +305,11 @@ Autodoc related vehicles API: list the compatible vehicle model lines for one ma
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Same HTTPS product page URL as Product. |
-| `maker_id` | number | ✅ | TecDoc maker id from `compatibility.cars[]` / `compatibility.trucks[]`, e.g. `93` for RENAULT. |
-| `vehicle_type` | string | ✅ | Required. `pkw` (passenger cars) or `lkw` (commercial). Must match the compatibility row. |
-| `maker_name` | string | ✅ | Required maker label from compatibility, e.g. `RENAULT`. Used to parse vehicle lines. |
-| `product_id` | number | ✅ | Required article id from Product response or URL path, e.g. `7999541`. |
+| `query` | string | ✅ | Product page URL on an Autodoc shop, the same URL as the Autodoc Product endpoint. An https URL on any Autodoc shop (auto-doc.fr, autodoc.de, autodoc.co.uk and the other country sites) works; a bare article path is read … |
+| `maker_id` | number | ✅ | TecDoc id of the maker, taken from one compatibility row of the Product response, compatibility.cars[] for passenger cars or compatibility.trucks[] for commercial vehicles. The fetch params of that row carry the value. |
+| `vehicle_type` | string | ✅ | Side of the compatibility block the maker comes from: pkw for passenger cars, lkw for commercial vehicles. It must match the row the maker_id was taken from; any other value returns 400. |
+| `maker_name` | string | ✅ | Maker label of the same compatibility row, exactly as the Product response shows it. It is used to strip the brand from the beginning of each vehicle line. |
+| `product_id` | number | ✅ | Article id of the product, an integer from the Product response or from the end of the URL path, such as 7999541 for the example product. |
 
 ### Python example
 
@@ -436,22 +424,22 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `models` | string[] |  |
-| `maker_id` | integer |  |
-| `vehicles[]` | object[] |  |
+| `models` | string[] | Vehicle lines of the maker for this product, exactly as the shop prints them, in the language of that shop. |
+| `maker_id` | integer | TecDoc id of the maker, the value sent in the request. |
+| `vehicles[]` | object[] | The same lines, split: each entry carries raw, brand, model, start_date and end_date in MM.YYYY, and model_id when the shop publishes one. |
 | `vehicles[].raw` | string |  |
 | `vehicles[].brand` | string |  |
 | `vehicles[].model` | string |  |
 | `vehicles[].end_date` | string |  |
 | `vehicles[].model_id` | integer |  |
 | `vehicles[].start_date` | string |  |
-| `product_id` | integer |  |
-| `product_url` | string |  |
-| `vehicle_type` | string |  |
+| `product_id` | integer | Article id of the product, the value sent in the request. |
+| `product_url` | string | Product page URL the answer was read from. |
+| `vehicle_type` | string | Side of the compatibility block: pkw for passenger cars, lkw for commercial vehicles. |
 
 ## Autodoc Search API
 
-Search Autodoc by URL: keyword pages use `/search?keyword=…` (e.g. `frein` on auto-doc.fr). Extract product cards, prices, and pagination.
+Search Autodoc car parts by keyword or search URL and get product cards with prices, discounts, references and pagination, for price monitoring.
 
 `GET | POST https://api.piloterr.com/v2/autodoc/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -459,8 +447,8 @@ Search Autodoc by URL: keyword pages use `/search?keyword=…` (e.g. `frein` on 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Autodoc search/listing URL, or path only when `domain` sets the shop. |
-| `domain` | string | — | Regional shop hostname without `https://` or `www.` (e.g. `auto-doc.fr`, `autodoc.de`). Omit to default to `autodoc.de`. |
+| `query` | string | ✅ | A keyword, a search URL of a supported Autodoc shop, or a path such as search?keyword=frein. |
+| `domain` | string | — | Shop host without https:// or www., used when query is not a full URL. Defaults to auto-doc.fr. |
 
 ### Python example
 
@@ -595,7 +583,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Product cards: name, reference, product_id, product_url, price, original_price, discount, availability, seller, images and review count. |
 | `results[].name` | string |  |
 | `results[].price` | number |  |
 | `results[].seller` | string |  |
@@ -611,7 +599,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].product_image` | string |  |
 | `results[].reviews_count` | integer |  |
 | `results[].original_price` | number |  |
-| `pagination` | object |  |
+| `pagination` | object | Current page, cards on the page, total_pages, total_results (null) and URL of the next page. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -645,7 +633,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Autodoc plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Autodoc plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=autodoc-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -661,7 +649,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/autodoc/product` **200**, `/v2/autodoc/product/related` **200**, `/v2/autodoc/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/autodoc/product` **200**, `/v2/autodoc/product/related` **200**, `/v2/autodoc/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=autodoc-scraper) for plans.
 
 ### What data does the Autodoc API return?
 
@@ -704,20 +692,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=autodoc-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autodoc-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autodoc-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autodoc-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Autodoc is a trademark of its respective owner. This repository is not affiliated with or endorsed by Autodoc. Examples are released under the MIT license.</sub>
